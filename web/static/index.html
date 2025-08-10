@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Система обработки заказов - Forte</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+    <header>
+        <h1>🏦 Система обработки заказов</h1>
+        <p>Forte - Тестовое задание по интеграции</p>
+    </header>
+
+    <main>
+        <!-- Секция создания заказа -->
+        <section class="card">
+            <h2>📦 Создать новый заказ</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="customerId">ID клиента:</label>
+                    <input type="text" id="customerId" name="customer_id" required
+                           placeholder="например, customer-123">
+                </div>
+
+                <div class="form-group">
+                    <label for="productId">ID товара:</label>
+                    <input type="text" id="productId" name="product_id" required
+                           placeholder="например, product-456"
+                           title="Товары с четной последней цифрой доступны">
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Количество:</label>
+                    <input type="number" id="quantity" name="quantity" min="1" required value="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Сумма ($):</label>
+                    <input type="number" id="amount" name="amount" min="0.01" step="0.01" required
+                           placeholder="0.00" title="Суммы свыше $1000 будут отклонены при оплате">
+                </div>
+
+                <button type="submit" class="btn btn-primary">Создать заказ</button>
+            </form>
+        </section>
+
+        <!-- Секция статуса заказа -->
+        <section class="card">
+            <h2>📊 Статус заказа</h2>
+            <div class="status-controls">
+                <div class="form-group">
+                    <label for="workflowIdInput">ID процесса:</label>
+                    <input type="text" id="workflowIdInput" placeholder="Введите ID процесса">
+                </div>
+                <div class="button-group">
+                    <button id="checkStatusBtn" class="btn btn-secondary">Проверить статус</button>
+                    <button id="cancelOrderBtn" class="btn btn-danger">Отменить заказ</button>
+                </div>
+            </div>
+
+            <div id="statusResult" class="status-result"></div>
+        </section>
+
+        <!-- Секция списка заказов -->
+        <section class="card">
+            <h2>📋 Все заказы</h2>
+            <div class="controls">
+                <button id="refreshOrdersBtn" class="btn btn-secondary">Обновить список</button>
+            </div>
+            <div id="ordersList" class="orders-list"></div>
+        </section>
+
+        <!-- Уведомления -->
+        <div id="notifications" class="notifications"></div>
+    </main>
+
+    <footer>
+        <p>Разработано с использованием Temporal.io & Go | Тестовое задание для Forte</p>
+    </footer>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
